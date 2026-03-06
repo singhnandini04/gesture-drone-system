@@ -1,0 +1,111 @@
+created a folder for it 
+pthon version used is 10
+created a virtual environment using venv 
+commands included are : 
+python -m venv venv
+ls
+to activate the virtual environment : venv\Scripts\activate
+pip needs to be upgraded so : python -m pip install --upgrade pip
+(because older version fails installing media pipe fail installing torch and cause random dependency error)
+libraries installed : 
+opencv mediapipe numpy 
+pip install opencv-python mediapipe numpy
+
+OPEN-CV
+to access webcam 
+process video frame and display output 
+(without this live gestures will not be detected and no camera)
+
+MEDIA-PIPE  version used pip install mediapipe==0.10.11
+
+Detect hand landmarks
+• Extract 21 keypoints
+Instead of detecting just a hand…
+It maps 21 3D landmarks on your hand.
+
+Each point has:
+X coordinate  
+Y coordinate  
+Z depth
+63 numerical values
+
+Those numbers will later become:
+
+Your Machine Learning dataset
+Without MediaPipe:
+→ You would need to train your own hand detection model
+→ That would take months
+
+to verify if mediapipe is installed properly
+After Installing — VERIFY (Do NOT skip)
+
+Open Python:
+
+python
+
+
+Then run:
+
+import mediapipe as mp
+print(mp.__version__)
+print(dir(mp))
+
+
+You SHOULD see:
+
+solutions
+
+
+inside the list.
+
+That is your green signal.
+
+Exit Python.
+
+NUMPY:
+• Handle numerical data
+• Convert landmarks into arrays
+• Feed data into ML model
+
+Without NumPy:
+→ No structured data processing
+
+Whenever a library says:
+
+ModuleNotFoundError
+
+
+FIRST question you ask:
+
+"Am I using the correct interpreter?"
+
+to delete the csv file gesture_drone_system
+   → dataset
+        → gestures.csv
+How to Collect Each Gesture
+
+For EACH gesture:
+
+Phase A — Static Base (100 samples)
+
+• Hold gesture steady
+• Slight finger micro movement
+
+Phase B — Angle Variation (150 samples)
+
+• Rotate wrist slightly left/right
+• Tilt up/down
+
+Phase C — Distance Variation (100 samples)
+
+• Move hand slightly closer/farther
+
+Phase D — Motion Variation (150 samples)
+
+• Slightly move hand around
+• Not frozen
+
+Total ≈ 500 good samples.
+
+Take 2–3 minutes per gesture.
+Do not rush.
